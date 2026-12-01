@@ -322,6 +322,40 @@ body:not(.brief) .short { display: none; }
 .phase li b { display: block; font-weight: 600; color: #fff; }
 .phase li span { font-size: 14px; opacity: .75; }
 
+/* Two apps */
+.apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+.app { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: start; padding: 28px; border-radius: 22px; background: var(--card); }
+.app img { width: 112px; height: 112px; border-radius: 24%; }
+.app h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.app .who { margin-top: 8px; font-size: 16px; opacity: .8; }
+.app dl { margin: 22px 0 0; display: grid; gap: 14px; }
+.app dt { font: 600 11px var(--f); letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+.app dd { margin: 4px 0 0; font-size: 15px; }
+.dot { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(255,255,255,.08); font: 600 12px var(--f); letter-spacing: 0; }
+.dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.apps-intro { margin-top: 16px; max-width: 60ch; font-size: 17px; opacity: .8; }
+@media (max-width: 860px) {
+  .apps { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+  .app img { width: 88px; height: 88px; }
+}
+
+/* Icon set */
+.iconset { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; margin-top: 40px; }
+.iconset > img { width: 100%; height: auto; border-radius: 20px; }
+.sizes { display: flex; align-items: flex-end; gap: 32px; padding: 28px 32px; border-radius: 20px; background: #fff; color: var(--ink); }
+.sizes figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.sizes img { image-rendering: auto; }
+.sizes figcaption { font: 600 11px var(--f); letter-spacing: .06em; text-transform: uppercase; opacity: .55; white-space: nowrap; }
+.iconset .note { margin-top: 16px; }
+.icon-stats { display: flex; gap: 32px; margin: 0 0 24px; }
+.icon-stats b { display: block; font: 800 44px var(--f); letter-spacing: -0.04em; line-height: 1; color: var(--lime); }
+.icon-stats span { display: block; margin-top: 6px; font-size: 14px; opacity: .7; }
+@media (max-width: 860px) {
+  .iconset { grid-template-columns: 1fr; gap: 24px; }
+  .sizes { gap: 20px; padding: 22px; }
+}
+
 /* Screens strip */
 .screens { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 18px; margin-top: 48px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .screens figure { scroll-snap-align: start; }
@@ -329,6 +363,8 @@ body:not(.brief) .short { display: none; }
 .screens .n { display: block; margin-top: 14px; font: 700 12px var(--f); letter-spacing: .08em; color: var(--lime); }
 .screens h3 { margin-top: 4px; font-size: 17px; }
 .screens p { margin-top: 4px; font-size: 14px; opacity: .75; }
+.flow { margin-top: 48px; }
+.flow img { width: 100%; height: auto; border-radius: 20px; }
 .screens.three { grid-auto-columns: minmax(200px, 1fr); max-width: 900px; }
 
 /* GPS tiers */
@@ -388,7 +424,7 @@ body:not(.brief) .short { display: none; }
         <div><dt>Team</dt><dd>1 Product Designer, 1 Engineer</dd></div>
         <div><dt>Company</dt><dd>Hangry</dd></div>
       </dl>
-      <figure class="shot rv"><img src="/thumb-hris.jpg" alt="Pantry HRIS"></figure>
+      <figure class="shot rv"><img src="/thumb-hris-v2.jpg" alt="Pantry HRIS"></figure>
     </div>
   </section>
 
@@ -420,9 +456,27 @@ body:not(.brief) .short { display: none; }
         <div class="move rv"><h3>The trial caught a platform wide problem.</h3><p>76.7% of valid check ins were out of range: ranges as low as 1.9m and wrong outlet coordinates. Corrected coordinates and one 50m range, a config change, brought check ins to 100%.</p></div>
       </div>
 
+      <div class="k rv sub-k">Two apps, one mark</div>
+      <p class="apps-intro rv">One rounded P for both apps. A dot tells them apart: white for the app staff carry, green for the shared outlet phone.</p>
+      <div class="apps">
+        <article class="app rv"><img src="/HRIS/screens/icon-pantry.png" alt="Pantry app icon" width="112" height="112" loading="lazy"><div><h3>Pantry <span class="dot" style="--c:#FFFFFF">User app</span></h3><p class="who">For operational staff, on their own phone.</p><dl><div><dt>Used for</dt><dd>Overtime and leave requests, payslips and their own profile</dd></div><div><dt>Signal</dt><dd>White dot on Pantry blue</dd></div></dl></div></article>
+        <article class="app rv"><img src="/HRIS/screens/icon-portal.png" alt="Pantry Portal app icon" width="112" height="112" loading="lazy"><div><h3>Pantry Portal <span class="dot" style="--c:#34D399">Outlet device</span></h3><p class="who">For every staff member, on one shared outlet phone.</p><dl><div><dt>Used for</dt><dd>Clocking in and out with a face scan</dd></div><div><dt>Signal</dt><dd>Green dot on navy, the colour of “you’re clocked in”</dd></div></dl></div></article>
+      </div>
+
+      <div class="k rv sub-k">Crafted icons</div>
+      <p class="apps-intro rv">A 3D icon set drawn for Pantry, covering every HR feature from payslips and overtime to BPJS and THR.</p>
+      <div class="iconset">
+        <div class="rv">
+          <div class="icon-stats"><div><b>35</b><span>icons</span></div><div><b>3</b><span>sizes each</span></div></div>
+          <div class="sizes"><figure><img src="/HRIS/screens/icon-size-24.png" alt="Overtime icon, small" width="24" height="24"><figcaption>Small 24</figcaption></figure><figure><img src="/HRIS/screens/icon-size-32.png" alt="Overtime icon, medium" width="32" height="32"><figcaption>Medium 32</figcaption></figure><figure><img src="/HRIS/screens/icon-size-48.png" alt="Overtime icon, large" width="48" height="48"><figcaption>Large 48</figcaption></figure></div>
+          <p class="note">The small size drops the hairline highlights so it stays crisp.</p>
+        </div>
+        <img class="rv" src="/HRIS/screens/icons-grid.jpg" alt="All 35 Pantry icons with labels, from Payslip and Attendance to BPJS, THR and More" loading="lazy">
+      </div>
+
       <div class="k rv sub-k">The final UI</div>
-      <div class="screens rv"><figure><img src="/HRIS/screens/portal-1.png" alt="Portal home" loading="lazy"><span class="n">01</span><h3>Portal home</h3><p>Staff open the portal on the shared outlet device and see the full roster.</p></figure><figure><img src="/HRIS/screens/portal-2.png" alt="Search" loading="lazy"><span class="n">02</span><h3>Search</h3><p>Search by name or ID to find yourself in seconds.</p></figure><figure><img src="/HRIS/screens/portal-3.png" alt="Employee details" loading="lazy"><span class="n">03</span><h3>Employee details</h3><p>Start a Working shift or a Training shift from the profile.</p></figure><figure><img src="/HRIS/screens/portal-4.png" alt="Confirmation" loading="lazy"><span class="n">04</span><h3>Confirmation</h3><p>A confirmation step guards against accidental taps before the face scan.</p></figure><figure><img src="/HRIS/screens/portal-5.png" alt="Face scan" loading="lazy"><span class="n">05</span><h3>Face scan</h3><p>Face matching verifies the right person, with a brightness helper for dim outlets.</p></figure><figure><img src="/HRIS/screens/portal-6.png" alt="Clocked in" loading="lazy"><span class="n">06</span><h3>Clocked in</h3><p>The shift starts against server time, with a clear clock out.</p></figure></div>
-      <div class="screens three rv"><figure><img src="/HRIS/screens/ops-app-1.png" alt="Sign in" loading="lazy"><span class="n">01</span><h3>Sign in</h3><p>One tap Google sign in for new joiners, no account provisioning needed.</p></figure><figure><img src="/HRIS/screens/ops-app-2.png" alt="Home" loading="lazy"><span class="n">02</span><h3>Home</h3><p>Overtime and leave requests lead the home screen; payslip, attendance and announcements sit below.</p></figure><figure><img src="/HRIS/screens/ops-app-3.png" alt="My data" loading="lazy"><span class="n">03</span><h3>My data</h3><p>Staff view and edit their own personal, employment and payroll details.</p></figure></div>
+      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
+      <figure class="flow rv"><a href="/HRIS/screens/user-app.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
 
       <div class="more rv"><p>Want the whole process?<small>The full feature audit, the cost breakdown, the trial data and the go live plan.</small></p><button type="button" data-mode="full">Read the full case study</button></div>
@@ -514,6 +568,34 @@ body:not(.brief) .short { display: none; }
     </div>
   </section>
 
+  <section class="band dark full" id="apps" data-name="Two apps">
+    <div class="wrap">
+      <div class="k rv">Two apps, one mark</div>
+      <h2 class="rv">Told apart <span class="hl">by a dot.</span></h2>
+      <p class="lead rv">Pantry and Pantry Portal share one rounded P. A white dot marks the app staff carry; a green one marks the shared outlet phone, the colour of “you’re clocked in”.</p>
+      <div class="apps">
+        <article class="app rv"><img src="/HRIS/screens/icon-pantry.png" alt="Pantry app icon" width="112" height="112" loading="lazy"><div><h3>Pantry <span class="dot" style="--c:#FFFFFF">User app</span></h3><p class="who">For operational staff, on their own phone.</p><dl><div><dt>Used for</dt><dd>Overtime and leave requests, payslips and their own profile</dd></div><div><dt>Signal</dt><dd>White dot on Pantry blue</dd></div></dl></div></article>
+        <article class="app rv"><img src="/HRIS/screens/icon-portal.png" alt="Pantry Portal app icon" width="112" height="112" loading="lazy"><div><h3>Pantry Portal <span class="dot" style="--c:#34D399">Outlet device</span></h3><p class="who">For every staff member, on one shared outlet phone.</p><dl><div><dt>Used for</dt><dd>Clocking in and out with a face scan</dd></div><div><dt>Signal</dt><dd>Green dot on navy, the colour of “you’re clocked in”</dd></div></dl></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark full" id="icons" data-name="Icons">
+    <div class="wrap">
+      <div class="k rv">Crafted icons</div>
+      <h2 class="rv">35 icons, <span class="hl">three sizes each.</span></h2>
+      <p class="lead rv">A 3D icon set drawn for Pantry, covering every HR feature from payslips and overtime to BPJS and THR.</p>
+      <div class="iconset">
+        <div class="rv">
+          <div class="icon-stats"><div><b>35</b><span>icons</span></div><div><b>3</b><span>sizes each</span></div></div>
+          <div class="sizes"><figure><img src="/HRIS/screens/icon-size-24.png" alt="Overtime icon, small" width="24" height="24"><figcaption>Small 24</figcaption></figure><figure><img src="/HRIS/screens/icon-size-32.png" alt="Overtime icon, medium" width="32" height="32"><figcaption>Medium 32</figcaption></figure><figure><img src="/HRIS/screens/icon-size-48.png" alt="Overtime icon, large" width="48" height="48"><figcaption>Large 48</figcaption></figure></div>
+          <p class="note">The small size drops the hairline highlights so it stays crisp.</p>
+        </div>
+        <img class="rv" src="/HRIS/screens/icons-grid.jpg" alt="All 35 Pantry icons with labels, from Payslip and Attendance to BPJS, THR and More" loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <section class="band dark full" id="portal" data-name="Portal app">
     <div class="wrap">
       <div class="k rv"><b>05</b>The portal app</div>
@@ -524,7 +606,7 @@ body:not(.brief) .short { display: none; }
         <div class="card rv"><h3>Location range</h3><p>Clock in only works within 100m of the outlet, with a GPS buffer for outlets inside malls.</p></div>
         <div class="card rv"><h3>No clock tricks</h3><p>Attendance runs on server time, so changing the device clock does nothing, and tampering is detected and blocked.</p></div>
       </div>
-      <div class="screens rv"><figure><img src="/HRIS/screens/portal-1.png" alt="Portal home" loading="lazy"><span class="n">01</span><h3>Portal home</h3><p>Staff open the portal on the shared outlet device and see the full roster.</p></figure><figure><img src="/HRIS/screens/portal-2.png" alt="Search" loading="lazy"><span class="n">02</span><h3>Search</h3><p>Search by name or ID to find yourself in seconds.</p></figure><figure><img src="/HRIS/screens/portal-3.png" alt="Employee details" loading="lazy"><span class="n">03</span><h3>Employee details</h3><p>Start a Working shift or a Training shift from the profile.</p></figure><figure><img src="/HRIS/screens/portal-4.png" alt="Confirmation" loading="lazy"><span class="n">04</span><h3>Confirmation</h3><p>A confirmation step guards against accidental taps before the face scan.</p></figure><figure><img src="/HRIS/screens/portal-5.png" alt="Face scan" loading="lazy"><span class="n">05</span><h3>Face scan</h3><p>Face matching verifies the right person, with a brightness helper for dim outlets.</p></figure><figure><img src="/HRIS/screens/portal-6.png" alt="Clocked in" loading="lazy"><span class="n">06</span><h3>Clocked in</h3><p>The shift starts against server time, with a clear clock out.</p></figure></div>
+      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
     </div>
   </section>
 
@@ -539,7 +621,7 @@ body:not(.brief) .short { display: none; }
         <div class="card rv"><h3>Requests, front and center</h3><p>Overtime and leave sit at the top of the home screen as prominent cards with a direct New Request action.</p></div>
         <div class="card rv"><h3>Self service profile</h3><p>Staff view and edit their own personal, employment and payroll details, cutting back and forth with HR.</p></div>
       </div>
-      <div class="screens three rv"><figure><img src="/HRIS/screens/ops-app-1.png" alt="Sign in" loading="lazy"><span class="n">01</span><h3>Sign in</h3><p>One tap Google sign in for new joiners, no account provisioning needed.</p></figure><figure><img src="/HRIS/screens/ops-app-2.png" alt="Home" loading="lazy"><span class="n">02</span><h3>Home</h3><p>Overtime and leave requests lead the home screen; payslip, attendance and announcements sit below.</p></figure><figure><img src="/HRIS/screens/ops-app-3.png" alt="My data" loading="lazy"><span class="n">03</span><h3>My data</h3><p>Staff view and edit their own personal, employment and payroll details.</p></figure></div>
+      <figure class="flow rv"><a href="/HRIS/screens/user-app.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
     </div>
   </section>
