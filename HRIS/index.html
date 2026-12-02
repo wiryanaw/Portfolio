@@ -341,29 +341,6 @@ body:not(.brief) .short { display: none; }
   .app img { width: 88px; height: 88px; }
 }
 
-/* Icon set */
-.iconset { margin-top: 40px; padding: 40px; border-radius: 20px; background: #fff; color: var(--ink); }
-.iconset-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid #ECECEF; }
-.icon-stats { display: flex; gap: 40px; }
-.icon-stats b { display: block; font: 800 64px var(--f); letter-spacing: -0.04em; line-height: .9; }
-.icon-stats span { display: block; margin-top: 8px; font-size: 14px; opacity: .6; }
-.sizes-wrap { text-align: right; }
-.sizes { display: inline-flex; align-items: flex-end; gap: 36px; }
-.sizes figure { margin: 0; display: grid; justify-items: center; gap: 10px; }
-.sizes figcaption { font: 600 11px var(--f); letter-spacing: .06em; text-transform: uppercase; opacity: .55; white-space: nowrap; }
-.sizes-wrap p { margin-top: 14px; font-size: 14px; opacity: .55; }
-.icon-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
-.icon-grid li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 16px 6px 14px; border-radius: 14px; background: #F9F9FA; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.25; }
-.icon-grid img { width: 56px; height: 56px; }
-@media (max-width: 860px) {
-  .iconset { padding: 20px; }
-  .iconset-head { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 24px; margin-bottom: 20px; }
-  .icon-stats b { font-size: 48px; }
-  .sizes-wrap { text-align: left; }
-  .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .icon-grid li { font-size: 12px; }
-}
-
 /* Screens strip */
 .screens { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 18px; margin-top: 48px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .screens figure { scroll-snap-align: start; }
@@ -475,13 +452,11 @@ body:not(.brief) .short { display: none; }
 
       <div class="k rv sub-k">Crafted icons</div>
       <p class="apps-intro rv">A 3D icon set drawn for Pantry, covering every HR feature from payslips and overtime to BPJS and THR.</p>
-      <div class="iconset rv">
-        <div class="iconset-head">
-          <div class="icon-stats"><div><b>35</b><span>icons</span></div><div><b>3</b><span>sizes each</span></div></div>
-          <div class="sizes-wrap"><div class="sizes"><figure><img src="/HRIS/screens/icon-size-24.png" alt="Overtime icon, small" width="24" height="24"><figcaption>Small 24</figcaption></figure><figure><img src="/HRIS/screens/icon-size-32.png" alt="Overtime icon, medium" width="32" height="32"><figcaption>Medium 32</figcaption></figure><figure><img src="/HRIS/screens/icon-size-48.png" alt="Overtime icon, large" width="48" height="48"><figcaption>Large 48</figcaption></figure></div><p>The small size drops the hairline highlights so it stays crisp.</p></div>
-        </div>
-        <ul class="icon-grid"><li><img src="/HRIS/screens/icons/payslip.png" alt="" width="56" height="56" loading="lazy">Payslip</li><li><img src="/HRIS/screens/icons/attendance.png" alt="" width="56" height="56" loading="lazy">Attendance</li><li><img src="/HRIS/screens/icons/employees.png" alt="" width="56" height="56" loading="lazy">Employees</li><li><img src="/HRIS/screens/icons/time-off.png" alt="" width="56" height="56" loading="lazy">Time off</li><li><img src="/HRIS/screens/icons/overtime.png" alt="" width="56" height="56" loading="lazy">Overtime</li><li><img src="/HRIS/screens/icons/clock-in.png" alt="" width="56" height="56" loading="lazy">Clock in</li><li><img src="/HRIS/screens/icons/shift-schedule.png" alt="" width="56" height="56" loading="lazy">Shift schedule</li><li><img src="/HRIS/screens/icons/reimbursement.png" alt="" width="56" height="56" loading="lazy">Reimbursement</li><li><img src="/HRIS/screens/icons/employee-id.png" alt="" width="56" height="56" loading="lazy">Employee ID</li><li><img src="/HRIS/screens/icons/announcement.png" alt="" width="56" height="56" loading="lazy">Announcement</li><li><img src="/HRIS/screens/icons/contract.png" alt="" width="56" height="56" loading="lazy">Contract</li><li><img src="/HRIS/screens/icons/performance.png" alt="" width="56" height="56" loading="lazy">Performance</li><li><img src="/HRIS/screens/icons/training.png" alt="" width="56" height="56" loading="lazy">Training</li><li><img src="/HRIS/screens/icons/benefits.png" alt="" width="56" height="56" loading="lazy">Benefits</li><li><img src="/HRIS/screens/icons/cash-advance.png" alt="" width="56" height="56" loading="lazy">Cash advance</li><li><img src="/HRIS/screens/icons/approval.png" alt="" width="56" height="56" loading="lazy">Approval</li><li><img src="/HRIS/screens/icons/org-chart.png" alt="" width="56" height="56" loading="lazy">Org chart</li><li><img src="/HRIS/screens/icons/outlet-location.png" alt="" width="56" height="56" loading="lazy">Outlet location</li><li><img src="/HRIS/screens/icons/sick-leave.png" alt="" width="56" height="56" loading="lazy">Sick leave</li><li><img src="/HRIS/screens/icons/notifications.png" alt="" width="56" height="56" loading="lazy">Notifications</li><li><img src="/HRIS/screens/icons/personal-info.png" alt="" width="56" height="56" loading="lazy">Personal info</li><li><img src="/HRIS/screens/icons/employment-info.png" alt="" width="56" height="56" loading="lazy">Employment info</li><li><img src="/HRIS/screens/icons/payroll-info.png" alt="" width="56" height="56" loading="lazy">Payroll info</li><li><img src="/HRIS/screens/icons/data-change-history.png" alt="" width="56" height="56" loading="lazy">Data change history</li><li><img src="/HRIS/screens/icons/change-profile-picture.png" alt="" width="56" height="56" loading="lazy">Change profile picture</li><li><img src="/HRIS/screens/icons/wfh-wfo.png" alt="" width="56" height="56" loading="lazy">WFH / WFO</li><li><img src="/HRIS/screens/icons/business-trip.png" alt="" width="56" height="56" loading="lazy">Business trip</li><li><img src="/HRIS/screens/icons/letters.png" alt="" width="56" height="56" loading="lazy">Letters</li><li><img src="/HRIS/screens/icons/bpjs.png" alt="" width="56" height="56" loading="lazy">BPJS</li><li><img src="/HRIS/screens/icons/tax.png" alt="" width="56" height="56" loading="lazy">Tax</li><li><img src="/HRIS/screens/icons/thr.png" alt="" width="56" height="56" loading="lazy">THR</li><li><img src="/HRIS/screens/icons/assets.png" alt="" width="56" height="56" loading="lazy">Assets</li><li><img src="/HRIS/screens/icons/help.png" alt="" width="56" height="56" loading="lazy">Help</li><li><img src="/HRIS/screens/icons/policies.png" alt="" width="56" height="56" loading="lazy">Policies</li><li><img src="/HRIS/screens/icons/more.png" alt="" width="56" height="56" loading="lazy">More</li></ul>
-      </div>
+      <figure class="flow rv"><video src="/HRIS/screens/icons-loop.mp4" poster="/HRIS/screens/icons-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Pantry 3D icon set drifting past in different sizes"></video></figure>
+
+      <div class="k rv sub-k">Design system</div>
+      <p class="apps-intro rv">Skyline, the Pantry design system in Figma: foundations, 78 line icons and 320 component variants, from buttons and fields to attendance cards and bottom sheets.</p>
+      <figure class="flow rv"><video src="/HRIS/screens/design-system-loop.mp4" poster="/HRIS/screens/design-system-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Skyline components in motion: buttons loading, status tags changing, fields being filled, an attendance card clocking in and out, and toasts stacking"></video></figure>
 
       <div class="k rv sub-k">The final UI</div>
       <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
@@ -593,15 +568,18 @@ body:not(.brief) .short { display: none; }
   <section class="band dark full" id="icons" data-name="Icons">
     <div class="wrap">
       <div class="k rv">Crafted icons</div>
-      <h2 class="rv">35 icons, <span class="hl">three sizes each.</span></h2>
+      <h2 class="rv">57 icons, <span class="hl">four sizes each.</span></h2>
       <p class="lead rv">A 3D icon set drawn for Pantry, covering every HR feature from payslips and overtime to BPJS and THR.</p>
-      <div class="iconset rv">
-        <div class="iconset-head">
-          <div class="icon-stats"><div><b>35</b><span>icons</span></div><div><b>3</b><span>sizes each</span></div></div>
-          <div class="sizes-wrap"><div class="sizes"><figure><img src="/HRIS/screens/icon-size-24.png" alt="Overtime icon, small" width="24" height="24"><figcaption>Small 24</figcaption></figure><figure><img src="/HRIS/screens/icon-size-32.png" alt="Overtime icon, medium" width="32" height="32"><figcaption>Medium 32</figcaption></figure><figure><img src="/HRIS/screens/icon-size-48.png" alt="Overtime icon, large" width="48" height="48"><figcaption>Large 48</figcaption></figure></div><p>The small size drops the hairline highlights so it stays crisp.</p></div>
-        </div>
-        <ul class="icon-grid"><li><img src="/HRIS/screens/icons/payslip.png" alt="" width="56" height="56" loading="lazy">Payslip</li><li><img src="/HRIS/screens/icons/attendance.png" alt="" width="56" height="56" loading="lazy">Attendance</li><li><img src="/HRIS/screens/icons/employees.png" alt="" width="56" height="56" loading="lazy">Employees</li><li><img src="/HRIS/screens/icons/time-off.png" alt="" width="56" height="56" loading="lazy">Time off</li><li><img src="/HRIS/screens/icons/overtime.png" alt="" width="56" height="56" loading="lazy">Overtime</li><li><img src="/HRIS/screens/icons/clock-in.png" alt="" width="56" height="56" loading="lazy">Clock in</li><li><img src="/HRIS/screens/icons/shift-schedule.png" alt="" width="56" height="56" loading="lazy">Shift schedule</li><li><img src="/HRIS/screens/icons/reimbursement.png" alt="" width="56" height="56" loading="lazy">Reimbursement</li><li><img src="/HRIS/screens/icons/employee-id.png" alt="" width="56" height="56" loading="lazy">Employee ID</li><li><img src="/HRIS/screens/icons/announcement.png" alt="" width="56" height="56" loading="lazy">Announcement</li><li><img src="/HRIS/screens/icons/contract.png" alt="" width="56" height="56" loading="lazy">Contract</li><li><img src="/HRIS/screens/icons/performance.png" alt="" width="56" height="56" loading="lazy">Performance</li><li><img src="/HRIS/screens/icons/training.png" alt="" width="56" height="56" loading="lazy">Training</li><li><img src="/HRIS/screens/icons/benefits.png" alt="" width="56" height="56" loading="lazy">Benefits</li><li><img src="/HRIS/screens/icons/cash-advance.png" alt="" width="56" height="56" loading="lazy">Cash advance</li><li><img src="/HRIS/screens/icons/approval.png" alt="" width="56" height="56" loading="lazy">Approval</li><li><img src="/HRIS/screens/icons/org-chart.png" alt="" width="56" height="56" loading="lazy">Org chart</li><li><img src="/HRIS/screens/icons/outlet-location.png" alt="" width="56" height="56" loading="lazy">Outlet location</li><li><img src="/HRIS/screens/icons/sick-leave.png" alt="" width="56" height="56" loading="lazy">Sick leave</li><li><img src="/HRIS/screens/icons/notifications.png" alt="" width="56" height="56" loading="lazy">Notifications</li><li><img src="/HRIS/screens/icons/personal-info.png" alt="" width="56" height="56" loading="lazy">Personal info</li><li><img src="/HRIS/screens/icons/employment-info.png" alt="" width="56" height="56" loading="lazy">Employment info</li><li><img src="/HRIS/screens/icons/payroll-info.png" alt="" width="56" height="56" loading="lazy">Payroll info</li><li><img src="/HRIS/screens/icons/data-change-history.png" alt="" width="56" height="56" loading="lazy">Data change history</li><li><img src="/HRIS/screens/icons/change-profile-picture.png" alt="" width="56" height="56" loading="lazy">Change profile picture</li><li><img src="/HRIS/screens/icons/wfh-wfo.png" alt="" width="56" height="56" loading="lazy">WFH / WFO</li><li><img src="/HRIS/screens/icons/business-trip.png" alt="" width="56" height="56" loading="lazy">Business trip</li><li><img src="/HRIS/screens/icons/letters.png" alt="" width="56" height="56" loading="lazy">Letters</li><li><img src="/HRIS/screens/icons/bpjs.png" alt="" width="56" height="56" loading="lazy">BPJS</li><li><img src="/HRIS/screens/icons/tax.png" alt="" width="56" height="56" loading="lazy">Tax</li><li><img src="/HRIS/screens/icons/thr.png" alt="" width="56" height="56" loading="lazy">THR</li><li><img src="/HRIS/screens/icons/assets.png" alt="" width="56" height="56" loading="lazy">Assets</li><li><img src="/HRIS/screens/icons/help.png" alt="" width="56" height="56" loading="lazy">Help</li><li><img src="/HRIS/screens/icons/policies.png" alt="" width="56" height="56" loading="lazy">Policies</li><li><img src="/HRIS/screens/icons/more.png" alt="" width="56" height="56" loading="lazy">More</li></ul>
-      </div>
+      <figure class="flow rv"><video src="/HRIS/screens/icons-loop.mp4" poster="/HRIS/screens/icons-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Pantry 3D icon set drifting past in different sizes"></video></figure>
+    </div>
+  </section>
+
+  <section class="band dark full" id="system" data-name="Design system">
+    <div class="wrap">
+      <div class="k rv">Design system</div>
+      <h2 class="rv">Skyline, built <span class="hl">for Pantry.</span></h2>
+      <p class="lead rv">Foundations, 78 line icons and 320 component variants, from buttons and fields to attendance cards and bottom sheets.</p>
+      <figure class="flow rv"><video src="/HRIS/screens/design-system-loop.mp4" poster="/HRIS/screens/design-system-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Skyline components in motion: buttons loading, status tags changing, fields being filled, an attendance card clocking in and out, and toasts stacking"></video></figure>
     </div>
   </section>
 
