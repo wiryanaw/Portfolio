@@ -372,6 +372,8 @@ body:not(.brief) .short { display: none; }
 .screens p { margin-top: 4px; font-size: 14px; opacity: .75; }
 .flow { margin-top: 48px; }
 .flow img { width: 100%; height: auto; border-radius: 20px; }
+.flow video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #EEF2F8; }
+.flow.loop { margin-top: 24px; }
 .screens.three { grid-auto-columns: minmax(200px, 1fr); max-width: 900px; }
 
 /* GPS tiers */
@@ -483,6 +485,7 @@ body:not(.brief) .short { display: none; }
       <div class="k rv sub-k">The final UI</div>
       <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
       <figure class="flow rv"><a href="/HRIS/screens/user-app-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v2.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
+      <figure class="flow loop rv"><video src="/HRIS/screens/user-app-loop.mp4" poster="/HRIS/screens/user-app-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pantry user app in motion: signing in, opening a payslip and reading an announcement"></video></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
 
       <div class="more rv"><p>Want the whole process?<small>The full feature audit, the cost breakdown, the trial data and the go live plan.</small></p><button type="button" data-mode="full">Read the full case study</button></div>
@@ -627,6 +630,7 @@ body:not(.brief) .short { display: none; }
         <div class="card rv"><h3>Self service profile</h3><p>Staff view and edit their own personal, employment and payroll details, cutting back and forth with HR.</p></div>
       </div>
       <figure class="flow rv"><a href="/HRIS/screens/user-app-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v2.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
+      <figure class="flow loop rv"><video src="/HRIS/screens/user-app-loop.mp4" poster="/HRIS/screens/user-app-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Pantry user app in motion: signing in, opening a payslip and reading an announcement"></video></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
     </div>
   </section>
