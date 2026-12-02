@@ -158,6 +158,7 @@ figcaption { margin-top: 12px; font: 600 12px var(--f); letter-spacing: .08em; t
 
 /* Results */
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+.results.two { grid-template-columns: repeat(2, 1fr); }
 .results .stat { padding-top: 22px; border-top: 1.5px solid var(--line); }
 .results .stat p { margin-top: 18px; font-size: 16px; opacity: .85; }
 
@@ -236,7 +237,7 @@ body:not(.brief) .short { display: none; }
   .phones { grid-template-columns: repeat(9, 1fr); gap: 5px; }
   .ph1 { border-radius: 7px; }
   .ph1.new { font-size: 13px; }
-  .results { gap: 28px; }
+  .results, .results.two { grid-template-columns: 1fr; gap: 28px; }
   .foot-grid, .foot-links { grid-template-columns: 1fr; }
   .nc-sub { font-size: 16px; }
   .nc-title { font-size: min(40px, 8.2vw); white-space: nowrap; }
@@ -667,7 +668,7 @@ body:not(.brief) .short { display: none; }
     <div class="wrap">
       <div class="k rv"><b>08</b>Results</div>
       <h2 class="rv">Live since <span class="hl">April 21st.</span></h2>
-      <div class="results" style="grid-template-columns:repeat(2,1fr)">
+      <div class="results two">
         <div class="stat rv"><b>USD 60K</b><p>Saved annually by bringing HR in house, across vendor fees and the tools it replaced, recurring every year.</p></div>
         <div class="stat rv"><b>100%</b><p>Success rate in live attendance with face matching verification.</p></div>
       </div>
