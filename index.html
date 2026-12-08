@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <style>
 @font-face { font-family: "Abby Sans"; src: url("/abby-sans/fonts/AbbySans-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* Five years, reviewed: full-screen chapters, one fact each, big enough to read from across the room. */
+/* Six years, reviewed: full-screen chapters, one fact each, big enough to read from across the room. */
 :root {
   --d: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --f: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
@@ -58,6 +58,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mid { margin: 14px 0 0; font: 800 clamp(40px, 7.4vw, 120px) var(--d); line-height: .92; letter-spacing: 0; text-wrap: balance; }
 .lede { max-width: none; font-size: clamp(36px, 6.6vw, 124px); line-height: .95; }
 .lede + .say { max-width: 58ch; }
+.big + .say { max-width: 72ch; }
+h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "reviewed" */
 .say { margin: 28px 0 0; max-width: 32ch; font-size: clamp(20px, 2vw, 30px); font-weight: 300; line-height: 1.2; letter-spacing: -0.015em; text-wrap: pretty; }
 .say b { font-weight: 600; }
 
@@ -180,18 +182,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 </style>
 </head>
 <body>
-<main class="deck" id="deck" aria-roledescription="story" aria-label="Five years, reviewed">
+<main class="deck" id="deck" aria-roledescription="story" aria-label="Six years, reviewed">
 
   <section class="slide s-lime" data-c="dark">
     <div class="k">Wiryana · Software designer · Jakarta</div>
-    <h1 class="big">Five years,<br><span class="hl">reviewed.</span></h1>
-    <p class="say">A short tour of what I designed at work and what I made after hours. Tap, or use the arrow keys.</p>
+    <h1 class="big">Six years,<br><span class="hl">reviewed.</span></h1>
+    <p class="say">A short tour of what I designed at work and what I made after hours.<br>Tap, or use the arrow keys.</p>
   </section>
 
   <section class="slide s-plum" data-c="light">
     <div class="k">About</div>
     <div class="mid lede">A software designer who builds digital products that scale with <span class="hl">clarity and impact</span>.</div>
-    <p class="say">Proven track record of driving <b>measurable business outcomes</b> by reducing costs, improving efficiency, and leading product strategy across multi-platform ecosystems. Five years of it, mostly at Hangry.</p>
+    <p class="say">Proven track record of driving <b>measurable business outcomes</b> by reducing costs, improving efficiency, and leading product strategy across multi-platform ecosystems. Over six years of it, mostly at Hangry.</p>
   </section>
 
   <section class="slide has-shot s-cobalt" data-c="light">

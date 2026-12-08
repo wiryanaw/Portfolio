@@ -360,6 +360,22 @@ body:not(.brief) .short { display: none; }
 .favs span { width: 52px; font-size: 13px; font-weight: 600; color: #6B7280; }
 .tabs { max-width: 240px; margin-top: 20px; }
 
+/* Loading mark, from the Pantry loader: the P draws bottom to top, then the dot pops */
+.loading-row { margin-top: 40px; }
+.loader-tile { display: grid; place-items: center; height: 200px; border-radius: 16px; background: #fff; }
+.pl-svg { --d: 1.6s; overflow: visible; animation: pl-fade var(--d) linear infinite; }
+.pl-p { stroke-dasharray: 100; stroke-dashoffset: 100; animation: pl-draw var(--d) cubic-bezier(.65,0,.35,1) infinite; }
+.pl-dot { transform-box: fill-box; transform-origin: center; animation: pl-dot var(--d) cubic-bezier(.34,1.56,.64,1) infinite; }
+@keyframes pl-draw { 0% { stroke-dashoffset: 100; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes pl-dot { 0%, 52% { transform: translateY(10px) scale(0); opacity: 0; } 68%, 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes pl-fade { 0%, 86% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes pl-pulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) {
+  .pl-p { animation: none; stroke-dashoffset: 0; }
+  .pl-dot { animation: none; }
+  .pl-svg { animation: pl-pulse 1.6s ease-in-out infinite; }
+}
+
 /* Screens strip */
 .screens { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 18px; margin-top: 48px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .screens figure { scroll-snap-align: start; }
@@ -453,7 +469,7 @@ body:not(.brief) .short { display: none; }
           <li><b>Product management</b><span>Audited 40+ features, scoped to what pays and planned the go live.</span></li>
           <li><b>Product design</b><span>Three platforms: the user app, the outlet portal and admin.</span></li>
           <li><b>Design system</b><span>Skyline, with 320 component variants and 78 line icons.</span></li>
-          <li><b>3D icons</b><span>57 icons, each drawn in four sizes.</span></li>
+          <li><b>3D icons</b><span>58 icons, each drawn in four sizes.</span></li>
           <li><b>Logo and branding</b><span>The Pantry mark, lockups and favicons.</span></li>
         </ul>
       </div>
@@ -495,6 +511,11 @@ body:not(.brief) .short { display: none; }
             <div class="favs"><div><span>Pantry</span><img src="/HRIS/screens/brand/fav-pantry-64.png" alt="Pantry favicon, 64px" width="64" height="64"><img src="/HRIS/screens/brand/fav-pantry-32.png" alt="Pantry favicon, 32px" width="32" height="32"><img src="/HRIS/screens/brand/fav-pantry-16.png" alt="Pantry favicon, 16px" width="16" height="16"></div><div><span>Portal</span><img src="/HRIS/screens/brand/fav-portal-64.png" alt="Portal favicon, 64px" width="64" height="64"><img src="/HRIS/screens/brand/fav-portal-32.png" alt="Portal favicon, 32px" width="32" height="32"><img src="/HRIS/screens/brand/fav-portal-16.png" alt="Portal favicon, 16px" width="16" height="16"></div></div>
             <img class="tabs" src="/HRIS/screens/brand/tabs.png" alt="Pantry and Pantry Portal favicons in browser tabs" width="240" height="96" loading="lazy"></div>
         </div>
+        <div class="loading-row">
+          <h4>Loading</h4>
+          <p>The P draws itself from the bottom up, then the dot pops in. With reduced motion on, it gently pulses instead.</p>
+          <div class="loader-tile"><svg class="pl-svg" width="96" height="96" viewBox="14 12 36 40" role="img" aria-label="Pantry loading animation"><path class="pl-p" pathLength="100" transform="translate(18.25 16.25)" d="M4 27.5V4H14C16.12 4 18.16 4.84 19.66 6.34C21.16 7.84 22 9.88 22 12C22 14.12 21.16 16.16 19.66 17.66C18.16 19.16 16.12 20 14 20H12.75" fill="none" stroke="#0F192E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle class="pl-dot" cx="42.25" cy="44.25" r="3.25" fill="#34D399"/></svg></div>
+        </div>
       </div>
 
       <div class="k rv sub-k">Crafted icons</div>
@@ -506,8 +527,8 @@ body:not(.brief) .short { display: none; }
       <figure class="flow rv"><video src="/HRIS/screens/design-system-loop.mp4" poster="/HRIS/screens/design-system-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Skyline components in motion: buttons loading, status tags changing, fields being filled, an attendance card clocking in and out, and toasts stacking"></video></figure>
 
       <div class="k rv sub-k">The final UI</div>
-      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
-      <figure class="flow rv"><a href="/HRIS/screens/user-app-v3.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v3.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
+      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow-v2.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
+      <figure class="flow rv"><a href="/HRIS/screens/user-app-v4.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v4.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
 
       <div class="more rv"><p>Want the whole process?<small>The full feature audit, the cost breakdown, the trial data and the go live plan.</small></p><button type="button" data-mode="full">Read the full case study</button></div>
@@ -625,6 +646,11 @@ body:not(.brief) .short { display: none; }
             <div class="favs"><div><span>Pantry</span><img src="/HRIS/screens/brand/fav-pantry-64.png" alt="Pantry favicon, 64px" width="64" height="64"><img src="/HRIS/screens/brand/fav-pantry-32.png" alt="Pantry favicon, 32px" width="32" height="32"><img src="/HRIS/screens/brand/fav-pantry-16.png" alt="Pantry favicon, 16px" width="16" height="16"></div><div><span>Portal</span><img src="/HRIS/screens/brand/fav-portal-64.png" alt="Portal favicon, 64px" width="64" height="64"><img src="/HRIS/screens/brand/fav-portal-32.png" alt="Portal favicon, 32px" width="32" height="32"><img src="/HRIS/screens/brand/fav-portal-16.png" alt="Portal favicon, 16px" width="16" height="16"></div></div>
             <img class="tabs" src="/HRIS/screens/brand/tabs.png" alt="Pantry and Pantry Portal favicons in browser tabs" width="240" height="96" loading="lazy"></div>
         </div>
+        <div class="loading-row">
+          <h4>Loading</h4>
+          <p>The P draws itself from the bottom up, then the dot pops in. With reduced motion on, it gently pulses instead.</p>
+          <div class="loader-tile"><svg class="pl-svg" width="96" height="96" viewBox="14 12 36 40" role="img" aria-label="Pantry loading animation"><path class="pl-p" pathLength="100" transform="translate(18.25 16.25)" d="M4 27.5V4H14C16.12 4 18.16 4.84 19.66 6.34C21.16 7.84 22 9.88 22 12C22 14.12 21.16 16.16 19.66 17.66C18.16 19.16 16.12 20 14 20H12.75" fill="none" stroke="#0F192E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle class="pl-dot" cx="42.25" cy="44.25" r="3.25" fill="#34D399"/></svg></div>
+        </div>
       </div>
     </div>
   </section>
@@ -632,7 +658,7 @@ body:not(.brief) .short { display: none; }
   <section class="band dark full" id="icons" data-name="Icons">
     <div class="wrap">
       <div class="k rv">Crafted icons</div>
-      <h2 class="rv">57 icons, <span class="hl">four sizes each.</span></h2>
+      <h2 class="rv">58 icons, <span class="hl">four sizes each.</span></h2>
       <p class="lead rv">A 3D icon set drawn for Pantry, covering every HR feature from payslips and overtime to BPJS and THR.</p>
       <figure class="flow rv"><video src="/HRIS/screens/icons-loop.mp4" poster="/HRIS/screens/icons-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Pantry 3D icon set drifting past in different sizes"></video></figure>
     </div>
@@ -657,7 +683,7 @@ body:not(.brief) .short { display: none; }
         <div class="card rv"><h3>Location range</h3><p>Clock in only works within 100m of the outlet, with a GPS buffer for outlets inside malls.</p></div>
         <div class="card rv"><h3>No clock tricks</h3><p>Attendance runs on server time, so changing the device clock does nothing, and tampering is detected and blocked.</p></div>
       </div>
-      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
+      <figure class="flow rv"><a href="/HRIS/screens/clockin-flow-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow-v2.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
     </div>
   </section>
 
@@ -672,7 +698,7 @@ body:not(.brief) .short { display: none; }
         <div class="card rv"><h3>Requests, front and center</h3><p>Overtime and leave sit at the top of the home screen as prominent cards with a direct New Request action.</p></div>
         <div class="card rv"><h3>Self service profile</h3><p>Staff view and edit their own personal, employment and payroll details, cutting back and forth with HR.</p></div>
       </div>
-      <figure class="flow rv"><a href="/HRIS/screens/user-app-v3.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v3.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
+      <figure class="flow rv"><a href="/HRIS/screens/user-app-v4.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/user-app-v4.jpg" alt="Pantry user app: sign in, profile, home, payslip and announcement screens" loading="lazy"></a></figure>
       <p class="note rv" style="margin-top:20px">A limited selection of screens. The full app is under NDA.</p>
     </div>
   </section>
