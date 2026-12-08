@@ -32,13 +32,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Geist:wght@300..700&display=swap">
 <style>
 @font-face { font-family: "Abby Sans"; src: url("/abby-sans/fonts/AbbySans-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 /* Six years, reviewed: full-screen chapters, one fact each, big enough to read from across the room. */
 :root {
   --d: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --f: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f: "Geist", "Helvetica Neue", Arial, sans-serif;
   --black: #0B0B0B; --cobalt: #1B3BFF; --lime: #D8FF2E; --white: #FFFFFF; --pink: #FF9BD2; --sky: #A9D2FF; --sun: #FFE14D; --forest: #0F5A3C; --plum: #7A1F5C;
   --ease: cubic-bezier(.23, 1, .32, 1);
 }
@@ -344,6 +344,8 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
     document.querySelectorAll(".slide .mid + .say").forEach(function (p) {
       // On phones the description simply uses the full width
       if (innerWidth <= 760) { p.style.maxWidth = "none"; return; }
+      // The AI workflow paragraph runs the full slide width, like About
+      if (p.querySelector(".tool")) { p.style.maxWidth = "none"; return; }
       var r = document.createRange(); r.selectNodeContents(p.previousElementSibling);
       p.style.maxWidth = Math.ceil(r.getBoundingClientRect().width) + "px";
     });
