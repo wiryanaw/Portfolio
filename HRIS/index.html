@@ -72,7 +72,7 @@ p + p { margin-top: 14px; }
 
 /* Hero */
 .hero { min-height: 100vh; padding-top: 150px; display: flex; flex-direction: column; justify-content: flex-end; }
-.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border-top: 1.5px solid var(--line); }
+.meta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; border-top: 1.5px solid var(--line); }
 .meta div { padding: 16px 20px 0 0; }
 .meta dt { font: 600 11px var(--f); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
 .meta dd { margin: 6px 0 0; font-size: 16px; line-height: 1.35; font-weight: 500; }
@@ -336,7 +336,7 @@ body:not(.brief) .short { display: none; }
 
 /* What I did */
 .hats { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
-.hats ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.hats ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
 .hats b { display: block; font: 700 18px/1.25 var(--f); color: var(--white); }
 .hats span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; opacity: .85; }
 
@@ -438,10 +438,11 @@ body:not(.brief) .short { display: none; }
       <h1 class="rv">USD 60K a year, saved by building our own HRIS.</h1>
       <p class="lead rv">I led the end to end design and product management of Pantry, an in house HRIS that replaced Hangry's third party subscription. Built around our operations across <b>165+ outlets</b> and <b>1,000+ staff</b>, it saves USD 60K a year and gives us full control over workforce processes.</p>
       <dl class="meta rv">
-        <div><dt>Role</dt><dd>Product Manager &amp; Designer, end to end</dd></div>
+        <div><dt>Role</dt><dd>Product Manager, Designer &amp; Engineer, end to end</dd></div>
         <div><dt>Timeline</dt><dd>Jan to Mar 2026</dd></div>
         <div><dt>Team</dt><dd>1 Product Designer, 1 Engineer</dd></div>
         <div><dt>Company</dt><dd>Hangry</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Claude Code, Bitbucket</dd></div>
       </dl>
       <figure class="shot rv"><img src="/thumb-hris-v2.jpg" alt="Pantry HRIS"></figure>
     </div>
@@ -463,6 +464,8 @@ body:not(.brief) .short { display: none; }
           <li><b>Design system</b><span>Skyline, with 320 component variants and 78 line icons.</span></li>
           <li><b>3D icons</b><span>58 icons, each drawn in four sizes.</span></li>
           <li><b>Logo and branding</b><span>The Pantry mark, lockups and favicons.</span></li>
+          <li><b>Design engineering</b><span>Committed the base app and later improvements to Bitbucket, alongside the engineer.</span></li>
+          <li><b>AI in the workflow</b><span>Claude Code, connected to Figma, kept the UI in step with Skyline, wrote code and built the micro interactions.</span></li>
         </ul>
       </div>
     </div>
@@ -474,7 +477,7 @@ body:not(.brief) .short { display: none; }
       <h2 class="rv">What I did, and <span class="hl">why it worked.</span></h2>
       <dl class="sum rv">
         <div><dt>The problem</dt><dd>Hangry ran HR on a third party platform whose bill grew with every hire, heading to <b>USD 60K a year</b>. Limited customization meant core HR processes needed manual workarounds.</dd></div>
-        <div><dt>My role</dt><dd>Product manager and designer, end to end, with <b>one engineer</b>. Three platforms in about three months, before the annual license renewal on April 2nd.</dd></div>
+        <div><dt>My role</dt><dd>Product manager, designer and engineer, end to end, alongside <b>one engineer</b>. Three platforms in about three months, before the annual license renewal on April 2nd.</dd></div>
         <div><dt>How it shipped</dt><dd>Internal and user testing, a trial at 5 outlets in the live environment, a walkthrough for every outlet, then data migration and go live. <b>Live since April 21st.</b></dd></div>
       </dl>
 
