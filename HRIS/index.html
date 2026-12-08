@@ -484,7 +484,7 @@ body:not(.brief) .short { display: none; }
       <div class="k rv sub-k">Three decisions that mattered</div>
       <div class="moves">
         <div class="move rv"><h3>Built what pays, deferred the rest.</h3><p>Operational accounts, the portal and live attendance made up the full ~USD 60K, so they came first. HQ only checked payslips and leave, so their app came after launch.</p></div>
-        <div class="move rv"><h3>Attendance that can't be gamed.</h3><p>Attendance ties directly to payroll. The shared outlet device uses face matching, a 100m range with a GPS buffer for malls, and server time, so changing the device clock does nothing.</p></div>
+        <div class="move rv"><h3>Attendance that can't be gamed.</h3><p>Attendance ties directly to payroll. The shared outlet device uses face matching, a 50m range with the GPS buffer built in, and server time, so changing the device clock does nothing.</p></div>
         <div class="move rv"><h3>The trial caught a platform wide problem.</h3><p>76.7% of valid check ins were out of range: ranges as low as 1.9m and wrong outlet coordinates. Corrected coordinates and one 50m range, a config change, brought check ins to 100%.</p></div>
       </div>
 
@@ -668,7 +668,7 @@ body:not(.brief) .short { display: none; }
       <p class="lead rv">The portal runs on one shared device per outlet. Staff find their name, confirm their shift and clock in with a face scan. It's the most safeguarded surface, because attendance ties directly to payroll.</p>
       <div class="row3">
         <div class="card rv"><h3>Face matching</h3><p>Verifies the person clocking in is who they claim to be, closing the door on buddy punching.</p></div>
-        <div class="card rv"><h3>Location range</h3><p>Clock in only works within 100m of the outlet, with a GPS buffer for outlets inside malls.</p></div>
+        <div class="card rv"><h3>Location range</h3><p>Clock in only works within 50m of the outlet, GPS buffer included, so staff have to be at the outlet.</p></div>
         <div class="card rv"><h3>No clock tricks</h3><p>Attendance runs on server time, so changing the device clock does nothing, and tampering is detected and blocked.</p></div>
       </div>
       <figure class="flow rv"><a href="/HRIS/screens/clockin-flow-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow-v2.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
