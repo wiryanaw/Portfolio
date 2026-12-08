@@ -293,13 +293,6 @@ body:not(.brief) .short { display: none; }
 .surf .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .chip { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; font: 600 12px var(--f); letter-spacing: .04em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 
-/* 40+ features in 3 layers */
-.layers { display: grid; gap: 12px; margin-top: 40px; }
-.layer { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 22px 24px; border-radius: 18px; background: var(--card); }
-.layer > b { font: 700 18px var(--f); color: var(--lime); }
-.layer .mods { margin-top: 0; }
-.layer .mods span { border-color: rgba(255,255,255,.25); font-size: 14px; padding: 8px 14px; font-weight: 500; }
-.layer .mods span em { font-style: normal; font-weight: 700; margin-right: 6px; }
 
 /* Cost breakdown */
 .cost { margin-top: 40px; }
@@ -404,7 +397,6 @@ body:not(.brief) .short { display: none; }
   .row3, .row2, .phases, .tiers, .costkey { grid-template-columns: 1fr; }
   .surf { grid-template-columns: 1fr; } .surf .arrow { transform: rotate(90deg); justify-self: start; }
   .surf .three { grid-template-columns: 1fr; }
-  .layer { grid-template-columns: 1fr; gap: 14px; }
   .screens { grid-auto-columns: 62%; margin-right: calc(var(--pad) * -1); }
   .gate form { flex-direction: column; }
   .hats ul { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
@@ -466,7 +458,7 @@ body:not(.brief) .short { display: none; }
       <div class="hats rv">
         <div class="k">What I did</div>
         <ul>
-          <li><b>Product management</b><span>Audited 40+ features, scoped to what pays and planned the go live.</span></li>
+          <li><b>Product management</b><span>Scoped the build to what pays and planned the go live.</span></li>
           <li><b>Product design</b><span>Three platforms: the user app, the outlet portal and admin.</span></li>
           <li><b>Design system</b><span>Skyline, with 320 component variants and 78 line icons.</span></li>
           <li><b>3D icons</b><span>58 icons, each drawn in four sizes.</span></li>
@@ -488,7 +480,7 @@ body:not(.brief) .short { display: none; }
 
       <div class="k rv sub-k">Three decisions that mattered</div>
       <div class="moves">
-        <div class="move rv"><h3>Built what pays, deferred the rest.</h3><p>The old platform had 40+ features. Operational accounts, the portal and live attendance made up the full ~USD 60K, so they came first. HQ only checked payslips and leave, so their app came after launch.</p></div>
+        <div class="move rv"><h3>Built what pays, deferred the rest.</h3><p>Operational accounts, the portal and live attendance made up the full ~USD 60K, so they came first. HQ only checked payslips and leave, so their app came after launch.</p></div>
         <div class="move rv"><h3>Attendance that can't be gamed.</h3><p>Attendance ties directly to payroll. The shared outlet device uses face matching, a 100m range with a GPS buffer for malls, and server time, so changing the device clock does nothing.</p></div>
         <div class="move rv"><h3>The trial caught a platform wide problem.</h3><p>76.7% of valid check ins were out of range: ranges as low as 1.9m and wrong outlet coordinates. Corrected coordinates and one 50m range, a config change, brought check ins to 100%.</p></div>
       </div>
@@ -585,13 +577,6 @@ body:not(.brief) .short { display: none; }
           <div class="card"><h3>Portal (outlet) app</h3><p>Shared outlet device</p><span class="chip">Live attendance</span></div>
           <div class="card"><h3>Admin (web)</h3><p>Back office</p><span class="chip">HR and ops PIC</span></div>
         </div>
-      </div>
-
-      <div class="sub-h rv"><span class="k">The scope</span><h3>40+ features across 3 HR layers.</h3><p>Rebuilding all of it was never realistic in the time we had, which made auditing the full surface essential.</p></div>
-      <div class="layers">
-        <div class="layer rv"><b>Core HR</b><div class="mods"><span><em>HRIS</em>Employee database, transfers, announcements, files, templates</span><span><em>Attendance</em>Live attendance, time off, overtime</span><span><em>Payroll</em>Calculation, report, disbursement, reimbursement, loans</span><span><em>Self service</em>Payslip, time off, overtime and reimbursement requests</span></div></div>
-        <div class="layer rv"><b>Employee experience</b><div class="mods"><span><em>Recruitment</em>Manpower planning, applicant tracking</span><span><em>Mobility</em>Portal, liveness, on call</span><span><em>Expense</em>Reimbursement, cash advance, business trips</span><span><em>Benefits</em>Earned wage access, flexible benefits, installments</span></div></div>
-        <div class="layer rv"><b>Strategic HR</b><div class="mods"><span><em>Talent</em>Performance review, development plans, succession</span><span><em>Analytics</em>Forms+, report builder, Talenta Insight+</span></div></div>
       </div>
 
       <div class="sub-h rv"><span class="k">The deciding variable</span><h3>Where the subscription cost actually sat.</h3><p>Three operational line items made up the full saving once Pantry replaced them.</p></div>
