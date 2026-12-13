@@ -850,5 +850,20 @@ body:not(.brief) .short { display: none; }
   document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script>
+// Hero description matches the title's width; phones use the full width
+(function () {
+  function matchWidths() {
+    document.querySelectorAll("h1 + .lead").forEach(function (p) {
+      if (innerWidth <= 760) { p.style.maxWidth = "none"; return; }
+      var r = document.createRange(); r.selectNodeContents(p.previousElementSibling);
+      p.style.maxWidth = Math.ceil(r.getBoundingClientRect().width) + "px";
+    });
+  }
+  matchWidths();
+  if (document.fonts) document.fonts.ready.then(matchWidths);
+  addEventListener("resize", matchWidths);
+})();
+</script>
 </body>
 </html>
