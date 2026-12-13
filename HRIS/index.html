@@ -81,7 +81,9 @@ p + p { margin-top: 14px; }
 .shot img { width: 100%; }
 
 /* At a glance */
-.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 40px; }
+.glance .stat b small { font-size: .4em; letter-spacing: 0; margin-right: .18em; } /* currency as a small prefix, so the three figures sit at similar widths */
+.glance .stat > span { max-width: 30ch; }
 .stat b { display: block; font: 800 clamp(56px, 7.4vw, 120px) var(--t); line-height: .9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat > span { display: block; margin-top: 14px; font-size: 17px; line-height: 1.35; opacity: .85; max-width: 24ch; }
 
@@ -232,7 +234,7 @@ body:not(.brief) .short { display: none; }
   .eq i { font-size: 22px; padding-top: 4px; }
   .eq small { font-size: 9px; letter-spacing: .05em; max-width: 7ch; line-height: 1.2; }
   .glance { gap: 0; margin-top: 20px; }
-  .glance .stat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .glance .stat { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
   .glance .stat b { font-size: 40px; }
   .glance .stat > span { margin: 0; font-size: 15px; }
   .phones { grid-template-columns: repeat(9, 1fr); gap: 5px; }
@@ -297,6 +299,11 @@ body:not(.brief) .short { display: none; }
 
 /* Cost breakdown */
 .cost { margin-top: 40px; }
+.costgroups { display: flex; gap: 3px; margin-bottom: 14px; }
+.costgroups span { position: relative; display: flex; min-width: 0; padding-bottom: 10px; border-bottom: 2px solid var(--white); color: var(--white); font: 600 12px var(--f); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.costgroups span::before, .costgroups span::after { content: ""; position: absolute; bottom: -8px; width: 2px; height: 8px; background: var(--white); }
+.costgroups span::before { left: 0; } .costgroups span::after { right: 0; }
+.costgroups .later { justify-content: flex-end; } /* label sits right, can overhang left on narrow screens */
 .costbar { display: flex; height: 64px; border-radius: 14px; overflow: hidden; gap: 3px; }
 .costbar i { display: block; }
 .costbar i:nth-child(1) { flex: 36; background: var(--lime); }
@@ -454,7 +461,7 @@ body:not(.brief) .short { display: none; }
     <div class="wrap panel">
       <div class="k rv">At a glance</div>
       <div class="glance">
-        <div class="stat rv"><b>USD <span data-count="60">0</span>K</b><span>saved annually, recurring every year</span></div>
+        <div class="stat rv"><b><small>USD</small><span data-count="60">0</span>K</b><span>saved annually, recurring every year</span></div>
         <div class="stat rv"><b><span data-count="1000" data-sep="1">0</span>+</b><span>staff across 165+ outlets</span></div>
         <div class="stat rv"><b><span data-count="100">0</span>%</b><span>success rate in live attendance with face matching</span></div>
       </div>
@@ -586,6 +593,7 @@ body:not(.brief) .short { display: none; }
 
       <div class="sub-h rv"><span class="k">The deciding variable</span><h3>Where the subscription cost actually sat.</h3><p>Three operational line items made up the full saving once Pantry replaced them. HQ accounts cost far less, so they waited.</p></div>
       <div class="cost rv">
+        <div class="costgroups" aria-hidden="true"><span style="flex: 60.5">Replaced at launch, USD 60K</span><span class="later" style="flex: 5.2">Deferred</span></div>
         <div class="costbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="costkey">
           <div style="--c: var(--lime)"><b>USD 36K</b><span>Operational accounts, per year</span></div>
