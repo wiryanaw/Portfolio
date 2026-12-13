@@ -19,7 +19,7 @@
 :root {
   --f: "Geist", system-ui, sans-serif;
   --t: "Bricolage Grotesque", system-ui, sans-serif; /* titles and big numbers */
-  --black: #0B0B0B; --ink: #161616; --white: #FFFFFF; --cobalt: #1B3BFF; --lime: #D8FF2E; 
+  --black: #0B0B0B; --ink: #161616; --white: #FFFFFF; --cobalt: #1B3BFF; --lime: #D8FF2E; --plum: #6B2160; 
   --ease: cubic-bezier(.22, 1, .36, 1);
   --pad: max(24px, 6vw);
 }
@@ -301,8 +301,9 @@ body:not(.brief) .short { display: none; }
 .costbar i { display: block; }
 .costbar i:nth-child(1) { flex: 36; background: var(--lime); }
 .costbar i:nth-child(2) { flex: 17; background: var(--cobalt); }
-.costbar i:nth-child(3) { flex: 7.5; background: rgba(255,255,255,.55); }
-.costkey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.costbar i:nth-child(3) { flex: 7.5; background: var(--white); }
+.costbar i:nth-child(4) { flex: 5.2; background: var(--plum); }
+.costkey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
 .costkey div { padding-left: 16px; border-left: 4px solid var(--c); }
 .costkey b { display: block; font: 800 32px var(--t); letter-spacing: -0.03em; color: #fff; }
 .costkey span { font-size: 15px; opacity: .8; }
@@ -484,7 +485,7 @@ body:not(.brief) .short { display: none; }
 
       <div class="k rv sub-k">Three decisions that mattered</div>
       <div class="moves">
-        <div class="move rv"><h3>Built what pays, deferred the rest.</h3><p>Operational accounts, the portal and live attendance made up the full ~USD 60K, so they came first. HQ only checked payslips and leave, so their app came after launch.</p></div>
+        <div class="move rv"><h3>Built what pays, deferred the rest.</h3><p>Operational accounts, the portal and live attendance made up the full ~USD 60K, so they came first. HQ only checked payslips and leave, and their accounts cost far less, so their app came after launch.</p></div>
         <div class="move rv"><h3>Attendance that can't be gamed.</h3><p>Attendance ties directly to payroll. The shared outlet device uses face matching, a 50m range with the GPS buffer built in, and server time, so changing the device clock does nothing.</p></div>
         <div class="move rv"><h3>The trial caught a platform wide problem.</h3><p>76.7% of valid check ins were out of range: ranges as low as 1.9m and wrong outlet coordinates. Corrected coordinates and one 50m range, a config change, brought check ins to 100%.</p></div>
       </div>
@@ -583,13 +584,14 @@ body:not(.brief) .short { display: none; }
         </div>
       </div>
 
-      <div class="sub-h rv"><span class="k">The deciding variable</span><h3>Where the subscription cost actually sat.</h3><p>Three operational line items made up the full saving once Pantry replaced them.</p></div>
+      <div class="sub-h rv"><span class="k">The deciding variable</span><h3>Where the subscription cost actually sat.</h3><p>Three operational line items made up the full saving once Pantry replaced them. HQ accounts cost far less, so they waited.</p></div>
       <div class="cost rv">
-        <div class="costbar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="costbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="costkey">
           <div style="--c: var(--lime)"><b>USD 36K</b><span>Operational accounts, per year</span></div>
           <div style="--c: var(--cobalt)"><b>USD 17K</b><span>Live attendance features, per year</span></div>
-          <div style="--c: rgba(255,255,255,.55)"><b>USD 7.5K</b><span>Portal accounts, per year</span></div>
+          <div style="--c: var(--white)"><b>USD 7.5K</b><span>Portal accounts, per year</span></div>
+          <div style="--c: var(--plum)"><b>USD 5.2K</b><span>HQ accounts, per year, deferred</span></div>
         </div>
       </div>
 
@@ -597,7 +599,7 @@ body:not(.brief) .short { display: none; }
       <div class="row3">
         <div class="card rv"><h3>Highest cost</h3><p>Operational accounts, the portal and live attendance made up the full ~USD 60K, the entire savings opportunity.</p></div>
         <div class="card rv"><h3>Heaviest reliance</h3><p>Operational staff use the platform daily for live attendance, overtime and requests.</p></div>
-        <div class="card rv"><h3>HQ deferred</h3><p>HQ only checked payslips and requested leave, nothing operationally critical, so their app came after launch.</p></div>
+        <div class="card rv"><h3>HQ deferred</h3><p>HQ only checked payslips and requested leave, and their accounts cost USD 5.2K a year, a fraction of operational. Their app came after launch.</p></div>
       </div>
 
       <div class="sub-h rv"><span class="k">The plan to go live</span><h3>From requirement to live, then improve.</h3><p>Every step below was P0. The HQ app and deferred features became the P1 and P2 roadmap after launch.</p></div>
