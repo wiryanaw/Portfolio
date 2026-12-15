@@ -110,6 +110,8 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 .made a:hover { background: rgba(0,0,0,.14); transform: translateY(-2px); }
 .made img, .made .aa { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; color: #111; display: grid; place-items: center; font: 600 18px "Abby Sans", var(--d); letter-spacing: -0.03em; }
 .made small { display: block; font-weight: 400; opacity: .65; font-size: 13px; }
+.made a::after { content: ""; width: 18px; height: 18px; margin-left: auto; flex: none; background: currentColor; opacity: .7; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .2s var(--ease), opacity .2s ease; }
+.made a:hover::after { opacity: 1; transform: translate(2px, -2px); }
 
 /* Photos: one calm row of six on desktop, full bleed grid on phones */
 .spread { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 48px; transform: none !important; opacity: 1 !important; pointer-events: none; }
@@ -235,11 +237,12 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 
   <section class="slide s-cobalt" data-c="light">
     <div class="k">After hours</div>
-    <div class="mid">29 watch faces, 1 typeface, 1 notes app.</div>
+    <div class="mid">29 watch faces, 1 typeface, 1 notes app, 1 weight tracker.</div>
     <div class="made">
       <a href="https://trysplitface.com" target="_blank" rel="noopener"><img src="/splitface-icon.svg" alt=""><span>Splitface<small>Garmin faces</small></span></a>
       <a href="/abby-sans/" target="_blank" rel="noopener"><span class="aa">Aa</span><span>Abby Sans<small>Typeface</small></span></a>
       <a href="https://drawer.wiryanaw.com/" target="_blank" rel="noopener"><img src="/drawer-icon.png" alt=""><span>Drawer<small>macOS</small></span></a>
+      <a href="https://takar.wiryanaw.com/" target="_blank" rel="noopener"><img src="/takar-icon.svg" alt=""><span>Takar<small>Web app</small></span></a>
     </div>
   </section>
 
