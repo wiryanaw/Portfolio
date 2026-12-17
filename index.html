@@ -110,6 +110,25 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 .made a:hover { background: rgba(0,0,0,.14); transform: translateY(-2px); }
 .made img, .made .aa { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; color: #111; display: grid; place-items: center; font: 600 18px "Abby Sans", var(--d); letter-spacing: -0.03em; }
 .made small { display: block; font-weight: 400; opacity: .65; font-size: 13px; }
+/* After hours on desktop: product screens as cards; phones keep the pills */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 34px; max-width: 1240px; }
+.shots a { display: block; border-radius: 20px; overflow: hidden; background: rgba(0,0,0,.12); color: inherit; text-decoration: none; transition: transform .25s var(--ease), background-color .2s ease; }
+.shots a:hover { transform: translateY(-4px); background: rgba(0,0,0,.2); }
+.shots a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.shots .pic { display: block; aspect-ratio: 1200 / 630; overflow: hidden; }
+.shots .pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.shots a:hover .pic img { transform: scale(1.03); }
+.shots .bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 12px; font-weight: 600; }
+.shots .bar > img { width: 36px; height: 36px; border-radius: 50%; background: #fff; object-fit: cover; flex: none; }
+.shots .bar small { display: block; font-weight: 400; opacity: .65; font-size: 13px; }
+.shots .go { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--white); color: var(--cobalt); font: 600 14px var(--f); flex: none; transition: background-color .2s ease, color .2s ease; }
+.shots .go svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
+.shots a:hover .go { background: var(--lime); color: var(--black); }
+.shots a:hover .go svg { transform: translate(2px, -2px); }
+.made a.in-shots { display: none; }
+.shots + .made { display: none; }
+@media (min-width: 761px) { .slide:has(.shots) .mid { font-size: clamp(40px, min(5.6vw, 8.4vh), 104px); } }
+.shots { max-width: min(1240px, calc((100vh - 400px) * 4.6)); }
 .made a::after { content: ""; width: 18px; height: 18px; margin-left: auto; flex: none; background: currentColor; opacity: .7; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .2s var(--ease), opacity .2s ease; }
 .made a:hover::after { opacity: 1; transform: translate(2px, -2px); }
 
@@ -162,6 +181,9 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 .slide a, .slide button { position: relative; z-index: 3; }
 
 @media (max-width: 760px) {
+  .shots { display: none; }
+  .shots + .made { display: flex; }
+  .made a.in-shots { display: flex; }
   .slide a.shot { position: relative; }
   .has-shot > :not(.shot) { max-width: none; }
   .has-shot .big { font-size: clamp(56px, 15vw, 240px); }
@@ -237,12 +259,16 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 
   <section class="slide s-cobalt" data-c="light">
     <div class="k">After hours</div>
-    <div class="mid">29 watch faces, 1 typeface, 1 notes app, 1 weight tracker.</div>
+    <div class="mid">29 watch faces, 1 weight tracker, 1 notes app.</div>
+    <div class="shots">
+      <a href="https://trysplitface.com" target="_blank" rel="noopener"><span class="pic"><img src="/img/after-splitface.jpg" alt="Splitface watch faces" loading="lazy"></span><span class="bar"><img src="/splitface-icon.svg" alt=""><span>Splitface<small>Garmin faces</small></span><span class="go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      <a href="https://takar.wiryanaw.com/" target="_blank" rel="noopener"><span class="pic"><img src="/img/after-takar.jpg" alt="Takar weight tracker on a phone" loading="lazy"></span><span class="bar"><img src="/takar-icon.svg" alt=""><span>Takar<small>Web app</small></span><span class="go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      <a href="https://drawer.wiryanaw.com/" target="_blank" rel="noopener"><span class="pic"><img src="/img/after-drawer.jpg" alt="Drawer notes app on the Mac" loading="lazy"></span><span class="bar"><img src="/drawer-icon.png" alt=""><span>Drawer<small>macOS</small></span><span class="go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+    </div>
     <div class="made">
-      <a href="https://trysplitface.com" target="_blank" rel="noopener"><img src="/splitface-icon.svg" alt=""><span>Splitface<small>Garmin faces</small></span></a>
-      <a href="/abby-sans/" target="_blank" rel="noopener"><span class="aa">Aa</span><span>Abby Sans<small>Typeface</small></span></a>
-      <a href="https://drawer.wiryanaw.com/" target="_blank" rel="noopener"><img src="/drawer-icon.png" alt=""><span>Drawer<small>macOS</small></span></a>
-      <a href="https://takar.wiryanaw.com/" target="_blank" rel="noopener"><img src="/takar-icon.svg" alt=""><span>Takar<small>Web app</small></span></a>
+      <a class="in-shots" href="https://trysplitface.com" target="_blank" rel="noopener"><img src="/splitface-icon.svg" alt=""><span>Splitface<small>Garmin faces</small></span></a>
+      <a class="in-shots" href="https://takar.wiryanaw.com/" target="_blank" rel="noopener"><img src="/takar-icon.svg" alt=""><span>Takar<small>Web app</small></span></a>
+      <a class="in-shots" href="https://drawer.wiryanaw.com/" target="_blank" rel="noopener"><img src="/drawer-icon.png" alt=""><span>Drawer<small>macOS</small></span></a>
     </div>
   </section>
 
@@ -256,7 +282,7 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
   <section class="slide s-cobalt" data-c="light">
     <div class="k">Teaching</div>
     <div class="mid">UX mentor and <span class="hl" style="color: var(--lime)">tutor</span>.</div>
-    <p class="say">Design mentor in two Indonesian government programs, <b>Digital Talent Scholarship</b> and <b>Kampus Merdeka</b>. Three years tutoring at CareerFoundry. Co-founded <b>Rumah UX</b> and grew it to 200+ members.</p>
+    <p class="say">Tutored 8 UX students across Asia-Pacific at <b>CareerFoundry</b>. Mentored about 66 designers in two national programs: <b>Digital Talent Scholarship</b> by Komdigi (Indonesia's Ministry of Communication and Digital Affairs) and <b>Kampus Merdeka</b> by Kemendikbudristek (Indonesia's Ministry of Education, Culture, Research, and Technology). Co&#8209;founded <b>Rumah UX</b> and grew it to 200+ members.</p>
   </section>
 
   <section class="slide s-lime" data-c="dark">
