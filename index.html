@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#D8FF2E" id="tc">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wiryana - a software designer</title>
-<meta name="description" content="Wiryana — Software Designer based in Jakarta, Indonesia. Designing digital products that scale with clarity and impact.">
-<meta property="og:title" content="Wiryana - a software designer">
-<meta property="og:description" content="Software Designer based in Jakarta, designing digital products that scale with clarity and impact.">
+<title>Wiryana - a product designer</title>
+<meta name="description" content="Wiryana — Product Designer based in Jakarta, Indonesia. Designing digital products that scale with clarity and impact.">
+<meta property="og:title" content="Wiryana - a product designer">
+<meta property="og:description" content="Product Designer based in Jakarta, designing digital products that scale with clarity and impact.">
 <meta property="og:image" content="https://wiryanaw.com/og-image-v5.png">
 <meta property="og:url" content="https://wiryanaw.com">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
   "name": "Wahyu Wiryana",
   "alternateName": "Wiryana",
   "url": "https://wiryanaw.com",
-  "description": "A software designer in Jakarta who builds digital products that scale with clarity and impact.",
+  "description": "A product designer in Jakarta who builds digital products that scale with clarity and impact.",
   "sameAs": [
     "https://www.linkedin.com/in/wiryanaw/",
     "https://dribbble.com/wiryanaw",
@@ -215,14 +215,14 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
 <main class="deck" id="deck" aria-roledescription="story" aria-label="Six years, reviewed">
 
   <section class="slide s-lime" data-c="dark">
-    <div class="k">Wiryana · Software designer · Jakarta</div>
+    <div class="k">Wiryana · Product designer · Jakarta</div>
     <h1 class="big">Six years,<br><span class="hl">reviewed.</span></h1>
     <p class="say">A short tour of what I designed at work and what I made after hours.<br>Tap, or use the arrow keys.</p>
   </section>
 
   <section class="slide s-plum" data-c="light">
     <div class="k">About</div>
-    <div class="mid lede">A software designer who builds digital products that scale with <span class="hl">clarity and impact</span>.</div>
+    <div class="mid lede">A product designer who builds digital products that scale with <span class="hl">clarity and impact</span>.</div>
     <p class="say">Proven track record of driving <b>measurable business outcomes</b> by reducing costs, improving efficiency, and leading product strategy across multi-platform ecosystems. Over six years of it, mostly at Hangry.</p>
   </section>
 
@@ -288,6 +288,7 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
   <section class="slide s-lime" data-c="dark">
     <div class="k">Coming next</div>
     <div class="mid">The next chapter could be <span class="hl">yours.</span></div>
+    <p class="say">Open to product designer roles.</p>
     <div class="end-acts"><a class="pri" href="mailto:wiryanaw@gmail.com">wiryanaw@gmail.com</a><a class="sec" href="https://www.linkedin.com/in/wiryanaw/" target="_blank" rel="noopener">LinkedIn</a><button class="sec" id="again" type="button">Watch again</button></div>
   </section>
 </main>
@@ -344,7 +345,8 @@ h1.big { line-height: 1; } /* room for the y in "years" to clear the i in "revie
     if (!paused) {
       elapsed += now - t0;
       fills[i].style.width = Math.min(100, elapsed / DUR * 100) + "%";
-      if (elapsed >= DUR && i < slides.length - 1) go(i + 1);
+      // Case slides fill their bar, then wait for the reader to move on
+      if (elapsed >= DUR && i < slides.length - 1 && !slides[i].classList.contains("has-shot")) go(i + 1);
     }
     t0 = now; raf = requestAnimationFrame(loop);
   }

@@ -426,14 +426,14 @@ body:not(.brief) .short { display: none; }
   <div class="now" id="now" aria-hidden="true"></div>
 </header>
 
-<div class="gate" id="gate" role="dialog" aria-labelledby="gt">
+<div class="gate open" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
   <div class="gate-box">
-    <div class="k">Pantry HRIS · Protected</div>
-    <h1 id="gt" style="color:var(--lime)">This one's protected.</h1>
-    <p>This project covers internal work that isn't public. If you'd like to read it, email me at <a href="mailto:wiryanaw@gmail.com">wiryanaw@gmail.com</a> and I'll send you the password.</p>
+    <div class="k">Pantry HRIS · Full case study</div>
+    <h1 id="gt" style="color:var(--lime)">The full case is protected.</h1>
+    <p>The short version is open to everyone. The full case covers internal work that isn't public. If you'd like to read it, email me at <a href="mailto:wiryanaw@gmail.com">wiryanaw@gmail.com</a> and I'll send you the password.</p>
     <form id="gateForm"><input id="gateInput" type="password" placeholder="Enter password" autocomplete="off" aria-label="Password"><button type="submit">Unlock</button></form>
     <div class="msg" id="gateMsg" aria-live="polite"></div>
-    <a class="back" href="/">← Back to the review</a>
+    <a class="back" href="#" id="gateBack">← Back to the short version</a>
   </div>
 </div>
 <main>
@@ -756,7 +756,7 @@ body:not(.brief) .short { display: none; }
   <div class="wrap foot-grid">
     <div>
       <a class="home" href="/"><i class="orb"></i>Wiryana</a>
-      <p class="foot-line">Software designer in Jakarta.</p>
+      <p class="foot-line">Product designer in Jakarta.</p>
       <a class="cta" href="mailto:wiryanaw@gmail.com">wiryanaw@gmail.com</a>
     </div>
     <nav class="foot-links" aria-label="Footer">
@@ -771,13 +771,27 @@ body:not(.brief) .short { display: none; }
 (function () {
   var PASSWORD = 'pantry2026';
   var gate = document.getElementById("gate"), form = document.getElementById("gateForm"), input = document.getElementById("gateInput"), msg = document.getElementById("gateMsg");
-  document.documentElement.style.overflow = "hidden";
-  input.focus();
+  // The short version is public; the gate only guards the full case
+  var unlocked = false, pending = null, opener = null;
+  try { unlocked = sessionStorage.getItem("pantryOpen") === "1"; } catch (e) {}
+  function close() { gate.classList.add("open"); document.documentElement.style.overflow = ""; msg.textContent = ""; input.value = ""; if (opener) opener.focus(); }
+  window.pantryGate = {
+    open: function () { return unlocked; },
+    ask: function (cb) {
+      pending = cb; opener = document.activeElement;
+      gate.classList.remove("open"); document.documentElement.style.overflow = "hidden"; input.focus();
+    }
+  };
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (input.value === PASSWORD) { gate.classList.add("open"); document.documentElement.style.overflow = ""; }
+    if (input.value === PASSWORD) {
+      unlocked = true; try { sessionStorage.setItem("pantryOpen", "1"); } catch (e) {}
+      close(); if (pending) { var cb = pending; pending = null; cb(); }
+    }
     else { input.classList.add("err"); msg.textContent = "Incorrect password. Try again."; input.value = ""; input.focus(); setTimeout(function () { input.classList.remove("err"); }, 1200); }
   });
+  document.getElementById("gateBack").addEventListener("click", function (e) { e.preventDefault(); pending = null; close(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !gate.classList.contains("open")) { pending = null; close(); } });
 })();
 </script>
 <script>
@@ -798,6 +812,7 @@ body:not(.brief) .short { display: none; }
     all = [].slice.call(document.querySelectorAll(".band")).filter(function (b) { return b.offsetParent !== null; });
   }
   function setMode(m, jump) {
+    if (m === "full" && !pantryGate.open()) { pantryGate.ask(function () { setMode(m, jump); }); return; }
     document.body.classList.toggle("brief", m === "brief");
     document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m); });
     try { localStorage.setItem("caseMode", m); } catch (e) {}
@@ -809,6 +824,7 @@ body:not(.brief) .short { display: none; }
     b.addEventListener("click", function () { setMode(b.dataset.mode, !b.closest(".mode")); });
   });
   var saved = null; try { saved = localStorage.getItem("caseMode"); } catch (e) {}
+  if (!pantryGate.open()) saved = "brief";
   document.body.classList.toggle("brief", saved !== "full");
   document.querySelectorAll(".mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === (saved === "full" ? "full" : "brief")); });
   build();
