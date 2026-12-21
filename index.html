@@ -268,9 +268,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   </section>
 
   <section class="slide has-shot s-lime" data-c="dark">
-    <div class="k">Menu Management · 2022<span class="m-hide"> · menu switches every morning</span></div>
-    <div class="big swap"><span class="from"><b>480</b><small>by hand, before</small></span><span class="arrow">→</span><span><b>1</b><small>per ingredient, after</small></span></div>
-    <p class="say"><span class="m-hide">Before opening, staff turned menus on and off one by one: about 20 items, on GoFood, GrabFood and ShopeeFood, for 8 brands. </span>Now one switch per ingredient does it everywhere. <b>97.78% more efficient.</b></p>
+    <div class="k">Menu Management · 2022</div>
+    <div class="big"><span data-count="97.78" data-dec="2" data-suf="%">0%</span></div>
+    <p class="say">more efficient. <span class="m-hide">Before opening, staff turned menus on and off one by one: about 20 items, on GoFood, GrabFood and ShopeeFood, for 8 brands. </span><b>Now one switch per ingredient does it everywhere.</b></p>
     <a class="say" href="/Menu-management/" style="text-decoration:none;border-bottom:2px solid;align-self:flex-start;font-weight:600">Read the case →</a>
     <a class="shot" href="/Menu-management/"><img src="/thumb-menu.jpg" alt="Menu Management material screen"></a>
   </section>
@@ -343,7 +343,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     function f(n) { return el.dataset.sep ? n.toLocaleString("en-US") : n; }
     (function step(now) {
       var p = d ? Math.min(1, (now - s0) / d) : 1, e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + f(Math.round(to * e)) + suf;
+      el.textContent = pre + (el.dataset.dec ? (to * e).toFixed(+el.dataset.dec) : f(Math.round(to * e))) + suf;
       if (p < 1) requestAnimationFrame(step);
     })(s0);
   }
