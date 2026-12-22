@@ -394,6 +394,14 @@ body:not(.brief) .short { display: none; }
 .flow { margin-top: 48px; }
 .flow img { width: 100%; height: auto; border-radius: 20px; }
 .flow video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #EEF2F8; }
+.flow.has-sound { position: relative; }
+.snd { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: rgba(22,22,22,.78); color: #fff; font: 600 14px var(--f); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s ease, transform .15s ease; }
+.snd:hover { background: rgba(22,22,22,.92); }
+.snd:active { transform: scale(.97); }
+.snd svg { width: 18px; height: 18px; }
+.snd .on, .snd[aria-pressed="true"] .off { display: none; }
+.snd[aria-pressed="true"] .on { display: inline; }
+@media (max-width: 760px) { .snd { right: 10px; bottom: 10px; height: 34px; padding: 0 12px 0 10px; font-size: 13px; } }
 .screens.three { grid-auto-columns: minmax(200px, 1fr); max-width: 900px; }
 
 /* GPS tiers */
@@ -534,7 +542,7 @@ body:not(.brief) .short { display: none; }
 
       <div class="k rv sub-k">Design system</div>
       <p class="apps-intro rv">Skyline, the Pantry design system in Figma: foundations, 78 line icons and 320 component variants, from buttons and fields to attendance cards and bottom sheets.</p>
-      <figure class="flow rv"><video src="/HRIS/screens/design-system-loop.mp4" poster="/HRIS/screens/design-system-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Skyline components in motion: buttons loading, status tags changing, fields being filled, an attendance card clocking in and out, and toasts stacking"></video></figure>
+      <figure class="flow rv has-sound"><video src="/HRIS/screens/skyline-design-system.mp4" poster="/HRIS/screens/skyline-design-system.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A tour of Skyline: colour tokens, components, line icons, motion tokens, and one system across three products"></video><button type="button" class="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="off" d="m22 9-6 6M16 9l6 6"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off">Sound on</span><span class="on">Sound off</span></button></figure>
 
       <div class="k rv sub-k">The final UI</div>
       <figure class="flow rv"><a href="/HRIS/screens/clockin-flow-v2.jpg" target="_blank" rel="noopener"><img src="/HRIS/screens/clockin-flow-v2.jpg" alt="Clocking in, in five steps: find your name, check your shift, confirm, scan your face, and you are clocked in" loading="lazy"></a></figure>
@@ -674,7 +682,7 @@ body:not(.brief) .short { display: none; }
       <div class="k rv">Design system</div>
       <h2 class="rv">Skyline, built <span class="hl">for Pantry.</span></h2>
       <p class="lead rv">Foundations, 78 line icons and 320 component variants, from buttons and fields to attendance cards and bottom sheets.</p>
-      <figure class="flow rv"><video src="/HRIS/screens/design-system-loop.mp4" poster="/HRIS/screens/design-system-loop.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Skyline components in motion: buttons loading, status tags changing, fields being filled, an attendance card clocking in and out, and toasts stacking"></video></figure>
+      <figure class="flow rv has-sound"><video src="/HRIS/screens/skyline-design-system.mp4" poster="/HRIS/screens/skyline-design-system.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A tour of Skyline: colour tokens, components, line icons, motion tokens, and one system across three products"></video><button type="button" class="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="off" d="m22 9-6 6M16 9l6 6"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off">Sound on</span><span class="on">Sound off</span></button></figure>
     </div>
   </section>
 
@@ -871,6 +879,17 @@ body:not(.brief) .short { display: none; }
   }, { rootMargin: "0px 0px -10% 0px" });
   document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 })();
+</script>
+<script>
+document.querySelectorAll(".snd").forEach(function (b) {
+  var v = b.parentNode.querySelector("video");
+  b.addEventListener("click", function () {
+    var on = b.getAttribute("aria-pressed") !== "true";
+    document.querySelectorAll(".snd").forEach(function (o) { if (o !== b) { o.setAttribute("aria-pressed", "false"); o.parentNode.querySelector("video").muted = true; } });
+    v.muted = !on; if (on) v.play();
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+});
 </script>
 </body>
 </html>
