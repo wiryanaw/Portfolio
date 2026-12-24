@@ -237,10 +237,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .slide, .slide > *, .swap .from { transition: opacity .2s ease !important; transform: none !important; }
 }
 
-/* Intro: one size throughout, lime alone does the ranking */
+/* Intro: one size, one weight, all white */
 .one { margin: 22px 0 0; max-width: 31em; font: 300 clamp(23px, min(3.1vw, 5.4vh), 54px)/1.24 var(--f); letter-spacing: 0; text-wrap: pretty; }
 .one + .one { margin-top: .8em; }
 .ind, .one .hl { white-space: nowrap; }
+.s-plum .one .hl { color: inherit; }
 .ind img { display: inline-block; width: 1.2em; height: 1.2em; margin: -.1em 0 -.1em -.06em; vertical-align: -.24em; }
 .aps { display: inline-flex; gap: .22em; vertical-align: -.24em; white-space: nowrap; }
 .ap { display: block; position: relative; border-radius: .27em; transition: transform .2s var(--ease); }
