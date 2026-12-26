@@ -241,14 +241,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .one { margin: 22px 0 0; max-width: 31em; font: 300 clamp(20px, min(2.2vw, 3.9vh), 38px)/1.32 var(--f); letter-spacing: 0; text-wrap: pretty; }
 .one + .one { margin-top: .8em; }
 .ind, .one .hl { white-space: nowrap; }
-.s-plum .one .hl { color: inherit; }
+.s-plum .one .hl { color: inherit; font-weight: 600; }
+.intro .one { font-size: clamp(18px, min(1.7vw, 3vh), 30px); line-height: 1.4; max-width: 36em; }
 .ind img { display: inline-block; width: 1.2em; height: 1.2em; margin: -.2em 0 -.2em -.06em; vertical-align: -.045em; }
 .aps { display: inline-flex; gap: .22em; vertical-align: -.205em; white-space: nowrap; }
 .ap { display: block; position: relative; border-radius: .27em; transition: transform .2s var(--ease); }
 .ap::after { content: ""; position: absolute; inset: -10px -2px; }
 .ap img { display: block; width: 1.12em; height: 1.12em; border-radius: .27em; }
 @media (hover: hover) and (pointer: fine) { .ap:hover { transform: translateY(-3px); } }
-@media (max-width: 760px) { .one { font-size: clamp(18px, min(5.9vw, 2.75vh), 27px); margin-top: 18px; } }
+@media (max-width: 760px) { .one { font-size: clamp(18px, min(5.9vw, 2.75vh), 27px); margin-top: 18px; } .intro .one { font-size: clamp(17px, min(4.9vw, 2.35vh), 22px); } }
 @media (prefers-reduced-motion: reduce) { .ap { transition: none; } }
 
 /* How I work with AI: topics, not steps, so no numbers, arrows or rules */
@@ -280,7 +281,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   <section class="slide s-plum intro" data-c="light" data-dur="18000">
     <div class="k">Wiryana · Jakarta</div>
-    <h1 class="one">A product designer with over six years of working across cultures in <span class="ind">F&amp;B&nbsp;<img src="/img/intro/food.svg" alt="">,</span> <span class="ind">healthtech&nbsp;<img src="/img/intro/health.svg" alt=""></span> and <span class="ind">e&#8209;commerce&nbsp;<img src="/img/intro/cart.svg" alt="">.</span> Now at Hangry, I’ve cut a daily menu task from <span class="hl">90&nbsp;minutes to&nbsp;2</span>, and software costs by <span class="hl">USD&nbsp;60K a&nbsp;year</span>.</h1>
+    <h1 class="one">A product designer with over six years of working across cultures in <span class="ind">F&amp;B&nbsp;<img src="/img/intro/food.svg" alt="">,</span> <span class="ind">healthtech&nbsp;<img src="/img/intro/health.svg" alt=""></span> and <span class="ind">e&#8209;commerce&nbsp;<img src="/img/intro/cart.svg" alt="">.</span> Now at Hangry, I’ve designed a tool that cut the time outlet staff spend updating menus on delivery apps from <span class="hl">90&nbsp;minutes to&nbsp;2 a&nbsp;day</span>, and an in&#8209;house HR system that saves <span class="hl">USD&nbsp;60K a&nbsp;year</span>.</h1>
     <p class="one">Most days I design. Some days I run the product, with a few launches in the past year. These days I build with AI too. After hours, I make apps of my&nbsp;own: <span class="aps"><a class="ap" href="https://takar.wiryanaw.com/" target="_blank" rel="noopener" aria-label="Takar" title="Takar"><img src="/takar-icon.svg" alt=""></a><a class="ap" href="https://trysplitface.com" target="_blank" rel="noopener" aria-label="Splitface" title="Splitface"><img src="/splitface-icon.svg" alt=""></a><a class="ap" href="https://drawer.wiryanaw.com/" target="_blank" rel="noopener" aria-label="Drawer" title="Drawer"><img src="/drawer-icon.png" alt=""></a></span></p>
   </section>
 
