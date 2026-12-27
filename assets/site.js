@@ -9,12 +9,12 @@
   function set(i){if(i===cur)return;cur=i;tabs.forEach(function(t,k){k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});place()}
   function place(){clip(tabs[cur])}
   function spy(){var y=innerHeight*.35,i=0;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<y)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;if(!lock)set(i)}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();set(i);lock=1;clearTimeout(t._t);var top=i?secs[i].getBoundingClientRect().top+scrollY-24:innerWidth<720?secs[0].getBoundingClientRect().top+scrollY-20:innerWidth<1100?document.querySelector(".bar").getBoundingClientRect().top+scrollY-16:0;scrollTo({top:top,behavior:calm||!e.detail?'instant':'smooth'});try{history.replaceState(null,'',t.getAttribute('href'))}catch(x){}t._t=setTimeout(function(){lock=0;spy()},900)})});
-  // Desktop: tabs only appear at the bottom after scrolling. Tablet: they start in place, then dock there once scrolled away
+  tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();set(i);lock=1;clearTimeout(t._t);var top=i?secs[i].getBoundingClientRect().top+scrollY-24:innerWidth<720?secs[0].getBoundingClientRect().top+scrollY-20:innerWidth<1100?secs[0].getBoundingClientRect().top+scrollY-24:0;scrollTo({top:top,behavior:calm||!e.detail?'instant':'smooth'});try{history.replaceState(null,'',t.getAttribute('href'))}catch(x){}t._t=setTimeout(function(){lock=0;spy()},900)})});
+  // Tabs only appear at the bottom after scrolling
   var bar=document.querySelector('.bar'),main=document.querySelector('.main');
   function room(){var r=main.getBoundingClientRect();bar.style.setProperty('--ml',r.left+'px');bar.style.setProperty('--mw',r.width+'px')}
   room();addEventListener('resize',room);
-  function dock(){var w=innerWidth;bar.classList.toggle('dock',w>=1100?scrollY>80:w>=720&&bar.getBoundingClientRect().bottom<0)}
+  function dock(){bar.classList.toggle('dock',scrollY>80)}
   dock();addEventListener('scroll',dock,{passive:true});addEventListener('resize',dock);
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',function(){place();spy()});if(document.fonts)document.fonts.ready.then(place);set(0);spy();
   // Videos load when near, play when seen
