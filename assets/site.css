@@ -220,3 +220,22 @@ section{scroll-margin-top:24px}
 /* Contact: round icon buttons. Email, LinkedIn and Layers, with the official logos */
 .so .btn{width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}.so svg{width:19px;height:19px;flex:none}.so .btn:first-child svg{width:20px;height:20px}.so .btn:last-child svg{width:21px;height:21px}
 @media(max-width:719px){.so{gap:10px}.so .btn{width:46px;height:46px}}
+
+/* Playground: visuals only, one continuous wall with Work. Names stay in the page for screen readers */
+.wall.sec{margin-top:12px;position:relative}.wall .app{margin-top:12px;position:relative}.wall .app:first-of-type{margin-top:0}.wall .vid{border-radius:20px;margin-inline:0}
+
+/* How I work with AI: a button beside the contact icons opens it */
+button.btn{border:0;font-family:inherit;color:var(--ink);cursor:pointer;white-space:nowrap}
+.so{flex-wrap:wrap}.so .btn.t{width:auto;padding:0 18px;border-radius:99px}.so .btn:nth-child(3) svg{width:21px;height:21px}.t .sm{display:none}
+html:has(.aid[open]){overflow:hidden}
+.aid{border:0;color:var(--ink);background:#fff;overflow:hidden auto;overscroll-behavior:contain;box-shadow:0 40px 100px rgba(10,16,34,.28);margin:auto;width:min(1080px,calc(100vw - 48px));max-height:calc(100dvh - 48px);border-radius:28px;padding:40px;opacity:0;transform:translateY(8px) scale(.985);transition:opacity .16s,transform .2s var(--out),overlay .2s allow-discrete,display .2s allow-discrete}
+.aid::backdrop{background:rgba(16,20,32,.42);opacity:0;transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+.aid[open],.aid[open]::backdrop{opacity:1}.aid[open]{transform:none;transition-duration:.25s,.4s,.4s,.4s}
+.aid h2{padding-right:56px}
+.aid>.x{position:absolute;right:20px;top:20px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);cursor:pointer;transition:background .2s,transform .16s var(--out)}.aid>.x:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.aid>.x:hover{background:#e4e9ee}}
+@starting-style{.aid[open],.aid[open]::backdrop{opacity:0}.aid[open]{transform:translateY(14px) scale(.98)}}
+@media(max-width:719px){.so{gap:8px}.so .btn.t{padding:0 16px}.t .lg{display:none}.t .sm{display:inline}
+ .aid{margin:auto 0 0;width:100vw;max-width:none;max-height:calc(100dvh - 40px);border-radius:28px 28px 0 0;padding:28px 18px 32px;transform:translateY(40px)}.aid>.x{right:14px;top:16px}
+ @starting-style{.aid[open]{transform:translateY(60px)}}}
+@media(prefers-reduced-motion:reduce){.aid,.aid[open]{transform:none}@starting-style{.aid[open]{transform:none}}}

@@ -38,4 +38,8 @@
     if(matchMedia('(hover:hover) and (pointer:fine)').matches)ps.forEach(function(p){p.el.addEventListener('pointermove',function(e){if(e.movementX)push(p,-e.movementX*.4)})});
     var sx=row.scrollLeft;row.addEventListener('scroll',function(){var d=row.scrollLeft-sx;sx=row.scrollLeft;ps.forEach(function(p,i){push(p,d*(.2+i*.03))})},{passive:true});
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();fit();ps.forEach(function(p,i){setTimeout(function(){push(p,i%2?-16:16)},i*60)})}},{threshold:.3}).observe(row);addEventListener('resize',fit)}
+  // How I work with AI opens from the button beside the contact icons
+  var aid=document.querySelector('.aid'),ab=document.querySelector('.so .t');
+  if(aid&&ab&&aid.showModal){ab.addEventListener('click',function(){aid.showModal()});aid.querySelector(':scope>.x').addEventListener('click',function(){aid.close()});
+    aid.addEventListener('click',function(e){if(e.target!==aid)return;var r=aid.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)aid.close()})}
 })();
